@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cat House Chía | Hotel y Spa de Lujo para Mascotas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #FF6B6B; /* Un color coral vibrante y amigable */
+            --secondary: #4ECDC4; /* Turquesa para confianza y limpieza */
+            --dark: #2C3E50;
+            --light: #F7F9FC;
+            --text: #4a4a4a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Open Sans', sans-serif; color: var(--text); line-height: 1.6; }
+        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; font-weight: 700; color: var(--dark); }
+
+        /* --- HEADER & NAV --- */
+        header {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 5%;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .logo { font-size: 1.5rem; color: var(--primary); font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+        .logo span { color: var(--secondary); }
+        
+        nav ul { display: flex; list-style: none; gap: 20px; }
+        nav a { text-decoration: none; color: var(--dark); font-weight: 600; transition: color 0.3s; }
+        nav a:hover { color: var(--primary); }
+        .social-nav a { font-size: 1.2rem; margin-left: 10px; color: var(--dark); }
+        .social-nav a:hover.fa-instagram { color: #E1306C; }
+        .social-nav a:hover.fa-facebook { color: #1877F2; }
+
+        /* --- HERO SECTION (SLIDER "VIDEO" EFFECT) --- */
+        .hero {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+        
+        /* Simulación de Video con CSS (Ken Burns Effect) */
+        .hero-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover; background-position: center;
+            opacity: 0;
+            animation: kenBurns 18s infinite;
+            z-index: -2;
+        }
+        .hero-bg:nth-child(1) { 
+            background-image: url('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?q=80&w=2069&auto=format&fit=crop'); 
+            animation-delay: 0s; 
+        }
+        .hero-bg:nth-child(2) { 
+            background-image: url('https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?q=80&w=2043&auto=format&fit=crop'); 
+            animation-delay: 6s; 
+        }
+        .hero-bg:nth-child(3) { 
+            background-image: url('https://images.unsplash.com/photo-1587300003388-59208cc962cb?q=80&w=2070&auto=format&fit=crop'); 
+            animation-delay: 12s; 
+        }
+
+        @keyframes kenBurns {
+            0% { opacity: 0; transform: scale(1); }
+            5% { opacity: 1; }
+            33% { opacity: 1; transform: scale(1.1); }
+            38% { opacity: 0; }
+            100% { opacity: 0; }
+        }
+
+        .overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.4); z-index: -1;
+        }
+
+        .hero-content h1 { font-size: 3.5rem; margin-bottom: 1rem; color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .hero-content p { font-size: 1.2rem; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+        
+        .btn {
+            padding: 15px 35px; background: var(--primary); color: white; text-decoration: none; border-radius: 50px; font-weight: bold; font-size: 1.1rem; transition: transform 0.3s, background 0.3s; box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+            display: inline-block;
+        }
+        .btn:hover { transform: translateY(-3px); background: #ff5252; }
+
+        /* --- SERVICES --- */
+        .section { padding: 80px 5%; text-align: center; }
+        .services { background: var(--light); }
+        .section-title { font-size: 2.5rem; margin-bottom: 50px; position: relative; display: inline-block; }
+        .section-title::after { content: ''; width: 60px; height: 4px; background: var(--secondary); position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); }
+
+        .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .service-card { background: white; padding: 40px 20px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); transition: transform 0.3s; }
+        .service-card:hover { transform: translateY(-10px); }
+        .service-icon { font-size: 3rem; color: var(--secondary); margin-bottom: 20px; }
+        .service-card h3 { margin-bottom: 15px; }
+
+        /* --- REVIEWS (GOOGLE STYLE) --- */
+        .reviews { background: white; }
+        .review-grid { display: flex; gap: 20px; overflow-x: auto; padding-bottom: 20px; justify-content: center; flex-wrap: wrap; }
+        .review-card {
+            background: #fff; border: 1px solid #e0e0e0; padding: 20px; border-radius: 8px; width: 300px; text-align: left;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1); position: relative;
+        }
+        .google-logo { width: 80px; margin-bottom: 10px; }
+        .stars { color: #FFD700; margin-bottom: 10px; }
+        .user-info { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+        .user-avatar { width: 40px; height: 40px; background: #ddd; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #555; }
+        .review-text { font-size: 0.9rem; color: #555; font-style: italic; }
+
+        /* --- GALLERY (CAROUSEL) --- */
+        .gallery { padding: 0; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+        .gallery-item { height: 300px; overflow: hidden; position: relative; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .gallery-item:hover img { transform: scale(1.1); }
+
+        /* --- CONTACT & FOOTER --- */
+        footer { background: var(--dark); color: white; padding: 60px 5% 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-info h3 { color: var(--secondary); margin-bottom: 20px; }
+        .footer-info p { margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .social-footer a { color: white; font-size: 1.5rem; margin-right: 20px; transition: color 0.3s; }
+        .social-footer a:hover { color: var(--secondary); }
+        
+        .map-container { width: 100%; height: 300px; border-radius: 10px; overflow: hidden; }
+        iframe { width: 100%; height: 100%; border: 0; }
+
+        .copyright { text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; font-size: 0.8rem; opacity: 0.7; }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2rem; }
+            nav ul { display: none; } /* En una versión real agregaríamos menú hamburguesa */
+            .gallery-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Cat House <span>Chía</span></div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#opiniones">Opiniones</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+        <div class="social-nav">
+            <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+        </div>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-bg"></div>
+        <div class="hero-bg"></div>
+        <div class="overlay"></div>
+        
+        <div class="hero-content">
+            <h1>El Paraíso de tu Mascota en Chía</h1>
+            <p>Hotel campestre, Peluquería Spa y todo el amor que ellos merecen.</p>
+            <a href="https://wa.me/573000000000" class="btn"><i class="fab fa-whatsapp"></i> Reservar Ahora</a>
+        </div>
+    </section>
+
+    <section id="servicios" class="section services">
+        <h2 class="section-title">Nuestros Servicios</h2>
+        <div class="service-grid">
+            <div class="service-card">
+                <i class="fas fa-bed service-icon"></i>
+                <h3>Hotel Campestre</h3>
+                <p>Alojamiento sin jaulas, con amplias zonas verdes y supervisión 24/7 para perros y gatos.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-soap service-icon"></i>
+                <h3>Peluquería & Spa</h3>
+                <p>Baño, corte profesional, corte de uñas y limpieza de oídos con productos hipoalergénicos.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-dog service-icon"></i>
+                <h3>Guardería Diaria</h3>
+                <p>¿Trabajas todo el día? Déjalos con nosotros para que jueguen y socialicen.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery">
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?q=80&w=2070" alt="Perro feliz"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1513360371669-4adf3dd7dff8?q=80&w=2070" alt="Gato jugando"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1596272875729-ed2c21ebbbda?q=80&w=2070" alt="Baño perro"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1535930749574-1399327ce78f?q=80&w=2072" alt="Mascotas descansando"></div>
+        </div>
+    </section>
+
+    <section id="opiniones" class="section reviews">
+        <h2 class="section-title">Clientes Felices</h2>
+        <p style="margin-bottom: 30px;">Lo que dicen en Google Business sobre nosotros</p>
+        <div class="review-grid">
+            <div class="review-card">
+                <div class="user-info">
+                    <div class="user-avatar">A</div>
+                    <div><strong>Ana María</strong><br><small>Hace 2 semanas</small></div>
+                </div>
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="review-text">"¡Excelente servicio! Mi perro llegó feliz y oliendo delicioso. Me encanta que tengan tanto espacio verde en Chía."</p>
+            </div>
+            <div class="review-card">
+                <div class="user-info">
+                    <div class="user-avatar">C</div>
+                    <div><strong>Carlos Ruiz</strong><br><small>Hace 1 mes</small></div>
+                </div>
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="review-text">"El mejor hotel para gatos. Instalaciones muy limpias y el personal es súper amable. Recomendadísimo."</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <div class="footer-grid">
+            <div class="footer-info">
+                <h3>Visítanos</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Vía Cerca de Piedra, Chía, Cundinamarca</p>
+                <p><i class="fas fa-phone"></i> +57 300 XXX XXXX (Clic para llamar)</p>
+                <p><i class="fas fa-clock"></i> Lunes - Sábado: 08:00 - 16:30</p>
+                <div class="social-footer">
+                    <a href="https://www.instagram.com/cathousechia?igsh=Y3Awd2prbGM0a3pl" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/share/1BiqPXuTwB/" target="_blank"><i class="fab fa-facebook"></i></a>
+                    <a href="https://wa.me/573143463831" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="map-container">
+                <iframe src="<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3975.5343218922994!2d-74.07765182689363!3d4.849708340351685!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f870a8d9bb171%3A0xc29a9e5803dade25!2sCAT%20HOUSE%20CH%C3%8DA%20-%20HOTEL%20GATOS%20Y%20PERROS%20-%20BA%C3%91O%20Y%20PELUQUER%C3%8DA.!5e0!3m2!1ses-419!2sco!4v1770070779243!5m2!1ses-419!2sco" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe> allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 Cat House Chía. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
